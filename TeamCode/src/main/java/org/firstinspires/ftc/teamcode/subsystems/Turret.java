@@ -71,7 +71,6 @@ public class Turret extends SubsystemBase {
         if (!Double.isFinite(tx) || Math.abs(tx) < Constants.TURRET_VISION_TOLERANCE_DEG) {
             return;
         }
-        // Damped tracking gain (0.2) prevents runaway frame accumulation
         setTargetAngle(getCurrentDistance() - (tx * 0.2));
     }
 
