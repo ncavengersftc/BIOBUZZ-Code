@@ -4,8 +4,8 @@ public class Constants {
 
     //********************************************TURRET********************************************
     public static final double TURRET_GEAR_RATIO = 2.7;
-    public static final double TURRET_MIN_DEG = -100.0;
-    public static final double TURRET_MAX_DEG = 100.0;
+    public static final double TURRET_MIN_DEG = -70.0;
+    public static final double TURRET_MAX_DEG = 70.0;
     public static final double TURRET_KP = 0.04;
     public static final double TURRET_TOLERANCE_TICKS = 10.0;
     public static final double TURRET_VISION_TOLERANCE_DEG = 1.0;
