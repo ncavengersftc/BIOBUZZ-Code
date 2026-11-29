@@ -13,5 +13,6 @@ public class Constants {
 
     public static final double TURRET_DEGREES_PER_TICK = (360.0 / 1425.1) * (64.0 / 176.0);
 
+
 }
 
