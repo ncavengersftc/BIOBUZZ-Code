@@ -38,13 +38,8 @@ public class Turret extends SubsystemBase {
         double theoreticalTargetDegrees = degrees;
 
         //if the turret reaches more than the max, it just sets the max degrees as that.
-        if (theoreticalTargetDegrees > Constants.TURRET_MAX_DEG) {
-            theoreticalTargetDegrees = Constants.TURRET_MAX_DEG;
-        }
-        //if the turret reaches less than the min, it just sets the min degrees as that.
-        else if (theoreticalTargetDegrees < Constants.TURRET_MIN_DEG) {
-            theoreticalTargetDegrees = Constants.TURRET_MIN_DEG;
-        }
+        theoreticalTargetDegrees = theoreticalTargetDegrees > Constants.TURRET_MAX_DEG
+                ? Constants.TURRET_MAX_DEG : Constants.TURRET_MIN_DEG;
 
         targetDegrees = theoreticalTargetDegrees;
     }
@@ -71,7 +66,7 @@ public class Turret extends SubsystemBase {
         if (!Double.isFinite(tx) || Math.abs(tx) < Constants.TURRET_VISION_TOLERANCE_DEG) {
             return;
         }
-        setTargetAngle(getCurrentDistance() - (tx * 0.2));
+        setTargetAngle(getCurrentDistance() - (tx * Constants.TURRET_VISION_STEPS));
     }
 
     public void stop() {
