@@ -71,7 +71,7 @@ public class Turret extends SubsystemBase {
         if (!Double.isFinite(tx) || Math.abs(tx) < Constants.TURRET_VISION_TOLERANCE_DEG) {
             return;
         }
-        setTargetAngle(getCurrentDistance() - tx);
+        setTargetAngle(getCurrentDistance() - (tx * 0.2));
     }
 
     public void stop() {
@@ -88,4 +88,5 @@ public class Turret extends SubsystemBase {
         // actually gives power to the motors so it can get to set point
         turretMotor.set(Constants.TURRET_MAX_POWER);
     }
+
 }
