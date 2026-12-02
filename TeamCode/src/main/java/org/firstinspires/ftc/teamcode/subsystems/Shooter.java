@@ -6,6 +6,8 @@ import com.seattlesolvers.solverslib.controller.PIDFController;
 import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 
+import org.firstinspires.ftc.teamcode.Constants;
+
 public class Shooter extends SubsystemBase {
     private final MotorEx shooterMotor;
 
@@ -23,7 +25,7 @@ public class Shooter extends SubsystemBase {
         shooterMotor.setInverted(true);
 
 
-        pidfController = new PIDFController(0.001,0.0,0.00,0.0001);
+        pidfController = new PIDFController(Constants.FLYWHEEL_KP, Constants.FLYWHEEL_KI, Constants.FLYWHEEL_KD,Constants.FLYWHEEL_KF);
     }
 
     /**
