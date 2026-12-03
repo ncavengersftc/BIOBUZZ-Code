@@ -13,7 +13,7 @@ public class FlywheelTunerOpmode extends OpMode {
     double curTargetVelocity = highVelocity;
     double F = Constants.FLYWHEEL_KF;
     double P = Constants.FLYWHEEL_KP;
-    double[] stepSizes = {10.0, 1.0, 0.1, 0.001, 0.0001};
+    double[] stepSizes = {10.00, 1.0, 0.1, 0.001, 0.0001};
     int stepIndex = 1;
 
 
