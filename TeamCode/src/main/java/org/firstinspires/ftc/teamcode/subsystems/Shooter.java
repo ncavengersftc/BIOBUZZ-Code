@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 import com.seattlesolvers.solverslib.controller.PIDFController;
@@ -19,7 +21,7 @@ public class Shooter extends SubsystemBase {
      * @param hardwareMap Connects java code to the robots physical hardware.
      */
     public Shooter(HardwareMap hardwareMap) {
-        shooterMotor = new MotorEx(hardwareMap, "Shooter Motor", 112, 6000);
+        shooterMotor = new MotorEx(hardwareMap, "Shooter Motor", Constants.TICK_PER_SEC, 6000);
 
 
         shooterMotor.setInverted(true);
@@ -34,7 +36,7 @@ public class Shooter extends SubsystemBase {
      * @param rotationsPerSecond The speed at which the shooter motor should run at.
      */
     public void shoot(double rotationsPerSecond) {
-        double targetTicks = rotationsPerSecond * 112;
+        double targetTicks = rotationsPerSecond * Constants.TICK_PER_SEC;
 
         double currentVelocity = shooterMotor.getVelocity();
         double power = pidfController.calculate(currentVelocity, targetTicks);
