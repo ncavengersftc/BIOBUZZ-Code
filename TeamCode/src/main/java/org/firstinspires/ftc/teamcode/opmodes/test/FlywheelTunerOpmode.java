@@ -51,6 +51,5 @@ public class FlywheelTunerOpmode extends OpMode {
             P -= stepSizes[stepIndex];
         }
 
-
     }
 }
