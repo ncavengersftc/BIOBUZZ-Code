@@ -14,9 +14,9 @@ public class Constants {
 
     //********************************************SHOOTER********************************************
 
-    public static final double FLYWHEEL_KP = 0.001;
+    public static final double FLYWHEEL_KP = 0;
     public static final double FLYWHEEL_KI = 0;
     public static final double FLYWHEEL_KD = 0;
-    public static final double FLYWHEEL_KF = 0.0001;
+    public static final double FLYWHEEL_KF = 0;
     public static final double TICK_PER_SEC = 28;
 }

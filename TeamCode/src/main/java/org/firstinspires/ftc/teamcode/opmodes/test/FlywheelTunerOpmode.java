@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.opmodes.test;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
+import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
 public class FlywheelTunerOpmode extends OpMode {
@@ -10,8 +11,8 @@ public class FlywheelTunerOpmode extends OpMode {
     public double highVelocity = 1500;
     public double lowVelocity = 900;
     double curTargetVelocity = highVelocity;
-    double F = 0;
-    double P = 0;
+    double F = Constants.FLYWHEEL_KF;
+    double P = Constants.FLYWHEEL_KP;
     double[] stepSizes = {10.0, 1.0, 0.1, 0.001, 0.0001};
     int stepIndex = 1;
 
