@@ -6,24 +6,38 @@ import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
 import org.firstinspires.ftc.teamcode.commands.DriveCommand;
+import org.firstinspires.ftc.teamcode.commands.FlowerCollectPollen;
 import org.firstinspires.ftc.teamcode.commands.IntakeTransferPollen;
+import org.firstinspires.ftc.teamcode.commands.RotateBallStopper;
+import org.firstinspires.ftc.teamcode.commands.RotateHood;
 import org.firstinspires.ftc.teamcode.commands.RotateTurret;
 import org.firstinspires.ftc.teamcode.commands.ShootPollen;
+import org.firstinspires.ftc.teamcode.commands.StopBallStopper;
+import org.firstinspires.ftc.teamcode.commands.StopFlowerCollector;
+import org.firstinspires.ftc.teamcode.commands.StopHood;
 import org.firstinspires.ftc.teamcode.commands.StopIntakeTransfer;
 import org.firstinspires.ftc.teamcode.commands.StopShooter;
 import org.firstinspires.ftc.teamcode.commands.StopTurret;
+import org.firstinspires.ftc.teamcode.subsystems.BallStopper;
 import org.firstinspires.ftc.teamcode.subsystems.Drive;
+import org.firstinspires.ftc.teamcode.subsystems.FlowerCollector;
+import org.firstinspires.ftc.teamcode.subsystems.Hood;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeTransfer;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
+import org.firstinspires.ftc.teamcode.subsystems.Vision;
 
 @TeleOp(name = "TeleOpMode", group = "Main")
 public class TeleOpMode extends CommandOpMode {
     private GamepadEx driver;
     private GamepadEx attachment;
-    private IntakeTransfer intake;
+    private IntakeTransfer intakeTransfer;
     private Shooter shooter;
     private Turret turret;
+    private FlowerCollector flowerCollector;
+    private Hood hood;
+    private BallStopper ballStopper;
+    private Vision vision;
     private Drive drive;
 
     /**
@@ -35,28 +49,44 @@ public class TeleOpMode extends CommandOpMode {
         driver = new GamepadEx(gamepad1);
         attachment = new GamepadEx(gamepad2);
 
-        intake = new IntakeTransfer(hardwareMap);
+        intakeTransfer = new IntakeTransfer(hardwareMap);
         shooter = new Shooter(hardwareMap);
         turret = new Turret(hardwareMap);
         drive = new Drive(hardwareMap);
+        flowerCollector = new FlowerCollector(hardwareMap);
+        hood = new Hood(hardwareMap);
+        ballStopper = new BallStopper(hardwareMap);
+        vision = new Vision(hardwareMap);
 
         //register before default commands so that it should work
 
-        register(drive, intake, shooter,turret);
+        register(drive, intakeTransfer, shooter,turret, flowerCollector, hood, ballStopper, vision);
 
-        intake.setDefaultCommand(new StopIntakeTransfer(intake));
+        intakeTransfer.setDefaultCommand(new StopIntakeTransfer(intakeTransfer));
         shooter.setDefaultCommand(new StopShooter(shooter));
         turret.setDefaultCommand(new StopTurret(turret));
         drive.setDefaultCommand(new DriveCommand(drive, driver));
+        flowerCollector.setDefaultCommand(new StopFlowerCollector(flowerCollector));
+        hood.setDefaultCommand(new StopHood(hood));
+        ballStopper.setDefaultCommand(new StopBallStopper(ballStopper));
 
         attachment.getGamepadButton(GamepadKeys.Button.A)
-                .toggleWhenPressed(new IntakeTransferPollen(intake));
+                .toggleWhenPressed(new IntakeTransferPollen(intakeTransfer));
 
         attachment.getGamepadButton(GamepadKeys.Button.B)
                 .toggleWhenPressed(new ShootPollen(shooter));
 
         attachment.getGamepadButton(GamepadKeys.Button.Y)
-                .toggleWhenPressed(new RotateTurret(turret));
+                .toggleWhenPressed(new RotateTurret(turret, vision));
+
+        attachment.getGamepadButton(GamepadKeys.Button.DPAD_DOWN)
+                .toggleWhenPressed(new FlowerCollectPollen(flowerCollector));
+
+        attachment.getGamepadButton(GamepadKeys.Button.DPAD_UP)
+                .toggleWhenPressed(new RotateHood(hood));
+
+        attachment.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER)
+                .toggleWhenPressed(new RotateBallStopper(ballStopper));
 
     }
 
