@@ -21,7 +21,7 @@ public class Shooter extends SubsystemBase {
      * @param hardwareMap Connects java code to the robots physical hardware.
      */
     public Shooter(HardwareMap hardwareMap) {
-        shooterMotor = new MotorEx(hardwareMap, "Shooter Motor", Constants.TICK_PER_SEC, 6000);
+        shooterMotor = new MotorEx(hardwareMap, "Shooter Motor", Constants.SHOOTER_TICKS_PER_SEC, 6000);
 
 
         shooterMotor.setInverted(true);
@@ -36,7 +36,7 @@ public class Shooter extends SubsystemBase {
      * @param rotationsPerSecond The speed at which the shooter motor should run at.
      */
     public void shoot(double rotationsPerSecond) {
-        double targetTicks = rotationsPerSecond * Constants.TICK_PER_SEC;
+        double targetTicks = rotationsPerSecond * Constants.SHOOTER_TICKS_PER_SEC;
 
         double currentVelocity = shooterMotor.getVelocity();
         double power = pidfController.calculate(currentVelocity, targetTicks);
