@@ -8,6 +8,7 @@ import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 import org.firstinspires.ftc.teamcode.commands.DriveCommand;
 import org.firstinspires.ftc.teamcode.commands.FlowerCollectPollen;
 import org.firstinspires.ftc.teamcode.commands.IntakeTransferPollen;
+import org.firstinspires.ftc.teamcode.commands.ManualRotateTurret;
 import org.firstinspires.ftc.teamcode.commands.RotateBallStopper;
 import org.firstinspires.ftc.teamcode.commands.RotateHood;
 import org.firstinspires.ftc.teamcode.commands.RotateTurret;
@@ -85,8 +86,14 @@ public class TeleOpMode extends CommandOpMode {
         attachment.getGamepadButton(GamepadKeys.Button.DPAD_UP)
                 .toggleWhenPressed(new RotateHood(hood));
 
+        attachment.getGamepadButton(GamepadKeys.Button.DPAD_LEFT)
+                        .toggleWhenPressed(new RotateBallStopper(ballStopper));
+
         attachment.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER)
-                .toggleWhenPressed(new RotateBallStopper(ballStopper));
+                .whileHeld(new ManualRotateTurret(turret, -2.0));
+
+        attachment.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER)
+                .whileHeld(new ManualRotateTurret(turret, 2.0));
 
     }
 
@@ -101,4 +108,3 @@ public class TeleOpMode extends CommandOpMode {
 
 
 }
-
