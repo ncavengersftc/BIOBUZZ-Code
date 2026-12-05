@@ -1,13 +1,17 @@
 package org.firstinspires.ftc.teamcode.opmodes.test;
 
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.seattlesolvers.solverslib.command.CommandOpMode;
+import com.seattlesolvers.solverslib.command.InstantCommand;
+import com.seattlesolvers.solverslib.gamepad.GamepadEx;
+import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
 import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
-public class FlywheelTunerOpmode extends OpMode {
+public class FlywheelTunerOpmode extends CommandOpMode {
 
     private Shooter shooter;
+    private GamepadEx driver;
     public double highVelocity = 1500;
     public double lowVelocity = 900;
     double curTargetVelocity = highVelocity;
@@ -18,39 +22,53 @@ public class FlywheelTunerOpmode extends OpMode {
 
 
     @Override
-    public void init() {
+    public void initialize() {
         shooter = new Shooter(hardwareMap);
         telemetry.addLine("Init complete");
+
+        driver = new GamepadEx(gamepad1);
+
+        driver.getGamepadButton(GamepadKeys.Button.B)
+                .whenPressed(new InstantCommand(() -> {
+                    stepIndex = (stepIndex + 1) % stepSizes.length;
+                }));
+
+        driver.getGamepadButton(GamepadKeys.Button.DPAD_LEFT)
+                .whenPressed(new InstantCommand(() -> {
+                    F-= stepSizes[stepIndex];
+                }));
+
+        driver.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT)
+                .whenPressed(new InstantCommand(() -> {
+                    F+= stepSizes[stepIndex];
+                }));
+
+        driver.getGamepadButton(GamepadKeys.Button.DPAD_UP)
+                .whenPressed(new InstantCommand(() -> {
+                    P+= stepSizes[stepIndex];
+                }));
+
+        driver.getGamepadButton(GamepadKeys.Button.DPAD_DOWN)
+                .whenPressed(new InstantCommand(() -> {
+                    P-= stepSizes[stepIndex];
+                }));
+        shooter.setPIDF();
     }
 
     @Override
-    public void loop() {
-        // get gamepad commands, set target velocity, update telemetry
-        if (gamepad1.yWasPressed()) {
-            if (curTargetVelocity == highVelocity) {
-                curTargetVelocity = lowVelocity;
-            } else {curTargetVelocity = highVelocity;}
-        }
+    public void run() {
+        shooter.setVelocity(curTargetVelocity);
 
-        if (gamepad1.backWasPressed()) {
-            stepIndex = (stepIndex + 1) % stepSizes.length;
-        }
+        double curVelocity = shooter.getVelocity();
+        double error = curTargetVelocity - curVelocity;
 
-        if (gamepad1.dpadLeftWasPressed()) {
-            F -= stepSizes[stepIndex];
-        }
-
-        if (gamepad1.dpadRightWasPressed()) {
-            F += stepSizes[stepIndex];
-        }
-
-        if (gamepad1.dpadUpWasPressed()) {
-            P += stepSizes[stepIndex];
-        }
-
-        if (gamepad1.dpadDownWasPressed()) {
-            P -= stepSizes[stepIndex];
-        }
-
+        telemetry.addData("Target Velocity", curTargetVelocity);
+        telemetry.addData("Current Velocity", "%.2f", curVelocity);
+        telemetry.addData("Error", "%.2f", error);
+        telemetry.addLine("---------------");
+        telemetry.addData("Tuning P", "%.4f (D-Pad U/D)",P);
+        telemetry.addData("Tining F", "%.4f (D-Pad L/R)", F);
+        telemetry.addData("Step Size", "%.4f (B Button)", stepSizes[stepIndex]);
     }
+
 }

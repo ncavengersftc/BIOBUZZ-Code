@@ -56,4 +56,20 @@ public class Shooter extends SubsystemBase {
         shooterMotor.set(0);
 
     }
+
+    public void setPIDF() {
+        shooterMotor.setVeloCoefficients(
+                Constants.FLYWHEEL_KP,
+                Constants.FLYWHEEL_KI,
+                Constants.FLYWHEEL_KD
+        );
+    }
+
+    public void setVelocity(double velocity) {
+        shooterMotor.setVelocity(velocity);
+    }
+
+    public double getVelocity() {
+        return shooterMotor.getVelocity();
+    }
 }
