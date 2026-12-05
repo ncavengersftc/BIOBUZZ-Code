@@ -1,10 +1,14 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 import com.seattlesolvers.solverslib.controller.PIDFController;
 import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
+
+import org.firstinspires.ftc.teamcode.Constants;
 
 public class Shooter extends SubsystemBase {
     private final MotorEx shooterMotor;
@@ -17,13 +21,13 @@ public class Shooter extends SubsystemBase {
      * @param hardwareMap Connects java code to the robots physical hardware.
      */
     public Shooter(HardwareMap hardwareMap) {
-        shooterMotor = new MotorEx(hardwareMap, "Shooter Motor", 112, 6000);
+        shooterMotor = new MotorEx(hardwareMap, "Shooter Motor", Constants.SHOOTER_TICKS_PER_SEC, 6000);
 
 
         shooterMotor.setInverted(true);
 
 
-        pidfController = new PIDFController(0.001,0.0,0.00,0.0001);
+        pidfController = new PIDFController(Constants.FLYWHEEL_KP, Constants.FLYWHEEL_KI, Constants.FLYWHEEL_KD,Constants.FLYWHEEL_KF);
     }
 
     /**
@@ -32,7 +36,7 @@ public class Shooter extends SubsystemBase {
      * @param rotationsPerSecond The speed at which the shooter motor should run at.
      */
     public void shoot(double rotationsPerSecond) {
-        double targetTicks = rotationsPerSecond * 112;
+        double targetTicks = rotationsPerSecond * Constants.SHOOTER_TICKS_PER_SEC;
 
         double currentVelocity = shooterMotor.getVelocity();
         double power = pidfController.calculate(currentVelocity, targetTicks);
@@ -51,5 +55,21 @@ public class Shooter extends SubsystemBase {
 
         shooterMotor.set(0);
 
+    }
+
+    public void setPIDF() {
+        shooterMotor.setVeloCoefficients(
+                Constants.FLYWHEEL_KP,
+                Constants.FLYWHEEL_KI,
+                Constants.FLYWHEEL_KD
+        );
+    }
+
+    public void setVelocity(double velocity) {
+        shooterMotor.setVelocity(velocity);
+    }
+
+    public double getVelocity() {
+        return shooterMotor.getVelocity();
     }
 }
