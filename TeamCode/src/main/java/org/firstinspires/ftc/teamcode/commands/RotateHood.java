@@ -6,6 +6,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Hood;
 public class RotateHood extends CommandBase {
     private final Hood hood;
 
+    //private final double degreesPerServo;
+
     /**
      * Creates the object of Hood.
      *
@@ -13,6 +15,7 @@ public class RotateHood extends CommandBase {
      */
     public RotateHood(Hood hood){
         this.hood = hood;
+        //this.degreesPerServo = degreesPerServo;
 
         addRequirements(hood);
     }
@@ -25,4 +28,3 @@ public class RotateHood extends CommandBase {
         hood.turn(0.25);
     }
 }
-
