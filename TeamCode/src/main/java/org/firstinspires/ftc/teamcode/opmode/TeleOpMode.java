@@ -84,10 +84,7 @@ public class TeleOpMode extends CommandOpMode {
                 .toggleWhenPressed(new FlowerCollectPollen(flowerCollector));
 
         attachment.getGamepadButton(GamepadKeys.Button.DPAD_LEFT)
-                .toggleWhenPressed(new RotateHood(hood, 3.0));
-
-        attachment.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT)
-                .toggleWhenPressed(new RotateHood(hood, -3.0));
+                .toggleWhenPressed(new RotateHood(hood));
 
         // Gamepad 2 Bumpers manually override turret direction while held
         attachment.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER)
