@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.opmodes.main;
+package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
