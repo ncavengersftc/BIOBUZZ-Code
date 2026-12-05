@@ -86,7 +86,7 @@ public class TeleOpMode extends CommandOpMode {
         attachment.getGamepadButton(GamepadKeys.Button.DPAD_UP)
                 .toggleWhenPressed(new RotateHood(hood));
 
-        attachment.getGamepadButton(GamepadKeys.Button.DPAD_LEFT)
+        attachment.getGamepadButton(GamepadKeys.Button.X)
                         .toggleWhenPressed(new RotateBallStopper(ballStopper));
 
         attachment.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER)
