@@ -12,5 +12,12 @@ public class Constants {
     public static final double TURRET_DEGREES_PER_TICK = (360.0 / 1425.1) * (64.0 / 176.0);
     public static final double TURRET_VISION_STEPS = 0.2;
 
+    //**************************************HOOD****************************************************
+
+    public static final double POWER_OVERCOME_FRICTION = 0.4;
+    public static final double POWER_FIGHT_GRAVITY = 0.3;
+    public static final double POWER_MAINTAIN_SPEED = 0.2;
+    public static final double POWER_FOR_ACCELERATION = 0.1;
+
 
 }
