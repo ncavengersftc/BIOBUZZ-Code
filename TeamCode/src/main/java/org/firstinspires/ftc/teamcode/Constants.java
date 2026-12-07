@@ -11,4 +11,6 @@ public class Constants {
     public static final double TURRET_MAX_POWER = 1.0;
     public static final double TURRET_DEGREES_PER_TICK = (360.0 / 1425.1) * (64.0 / 176.0);
     public static final double TURRET_VISION_STEPS = 0.2;
+
+
 }

@@ -9,7 +9,7 @@ public class FlowerCollector extends SubsystemBase {
     private final CRServo flowerCollectorTwo;
 
     /**
-     * Creates the object of Flower Collector.
+     * Creates the object of FlowerCollector.
      *
      * @param hardwareMap Connects java code to the robots physical hardware.
      */
@@ -19,7 +19,7 @@ public class FlowerCollector extends SubsystemBase {
     }
 
     /**
-     *  Sets the Flower collector servo's power to a specific value.
+     * Sets the Flower collector servos' power to a specific value.
      *
      * @param power Power of the flower collector servos.
      */
@@ -29,11 +29,10 @@ public class FlowerCollector extends SubsystemBase {
     }
 
     /**
-     * Stops the flower Collector servos.
+     * Stops the flower collector servos.
      */
     public void stop(){
-        flowerCollectorTwo.setPower(0);
+        flowerCollectorOne.setPower(0);
         flowerCollectorTwo.setPower(0);
     }
 }
-

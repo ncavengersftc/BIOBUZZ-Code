@@ -21,17 +21,14 @@ public class Hood extends SubsystemBase {
      *
      * @param power The power to send to the hood servo.
      */
-
     public void turn(double power) {
         hoodServo.setPower(power);
     }
 
     /**
-     * The Hood stops moving
+     * The Hood stops moving.
      */
-
     public void stop() {
         hoodServo.setPower(0);
     }
 }
-
