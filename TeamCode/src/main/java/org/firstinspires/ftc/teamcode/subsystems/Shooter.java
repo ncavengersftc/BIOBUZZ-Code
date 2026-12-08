@@ -2,17 +2,16 @@ package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 import com.seattlesolvers.solverslib.controller.PIDFController;
-import com.seattlesolvers.solverslib.hardware.motors.Motor;
-import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 
 import org.firstinspires.ftc.teamcode.Constants;
 
 public class Shooter extends SubsystemBase {
-    private final MotorEx shooterMotor;
-
+    private final DcMotorEx outtakeMotorLeft;
+    private final DcMotorEx outtakeMotorRight;
     private final PIDFController pidfController;
 
     /**
@@ -20,12 +19,12 @@ public class Shooter extends SubsystemBase {
      *
      * @param hardwareMap Connects java code to the robots physical hardware.
      */
-    public Shooter(HardwareMap hardwareMap) {
-        shooterMotor = new MotorEx(hardwareMap, "Shooter Motor", Constants.SHOOTER_TICKS_PER_SEC, 6000);
+    public Shooter(HardwareMap hMap) {
+        outtakeMotorLeft = hMap.get(DcMotorEx.class, "Outtake Motor Left");
+        outtakeMotorRight = hMap.get(DcMotorEx.class, "Outtake Motor Right");
 
-
-        shooterMotor.setInverted(true);
-
+        outtakeMotorLeft.setDirection(DcMotorSimple.Direction.REVERSE);
+        outtakeMotorRight.setDirection(DcMotorSimple.Direction.FORWARD);
 
         pidfController = new PIDFController(Constants.FLYWHEEL_KP, Constants.FLYWHEEL_KI, Constants.FLYWHEEL_KD,Constants.FLYWHEEL_KF);
     }
@@ -41,20 +40,19 @@ public class Shooter extends SubsystemBase {
         double currentVelocity = shooterMotor.getVelocity();
         double power = pidfController.calculate(currentVelocity, targetTicks);
 
-        shooterMotor.set(power);
-
-    }
-
-    /**
-     * Resets the PIDF controller and stops the shooter motor.
-     */
 
     public void stop() {
         pidfController.reset();
-        shooterMotor.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT);
+        outtakeMotorLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        outtakeMotorRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
-        shooterMotor.set(0);
+        outtakeMotorLeft.setPower(0);
+        outtakeMotorRight.setPower(0);
+    }
 
+
+    public double getAverageVelocity() {
+        return ((outtakeMotorLeft.getVelocity() + outtakeMotorRight.getVelocity()) / 2) / 28;
     }
 
     public void setPIDF() {
