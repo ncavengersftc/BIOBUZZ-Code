@@ -1,44 +1,27 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
-import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
-import com.seattlesolvers.solverslib.controller.wpilibcontroller.ElevatorFeedforward;
+import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 import org.firstinspires.ftc.teamcode.Constants;
 
+
 public class Hood extends SubsystemBase {
-    private final CRServo hoodServo;
-    private final ElevatorFeedforward elevatorFeedforward;
+    private final ServoEx hoodServo;
 
-    /**
-     * Creates the object of Hood.
-     *
-     * @param hardwareMap Connects java code to the robots physical hardware.
-     */
-    public Hood(HardwareMap hardwareMap) {
-        hoodServo = hardwareMap.get(CRServo.class, "Hood Servo");
-        elevatorFeedforward = new ElevatorFeedforward (Constants.POWER_FIGHT_GRAVITY, Constants.POWER_FOR_ACCELERATION, Constants.POWER_MAINTAIN_SPEED, Constants.POWER_OVERCOME_FRICTION);
+    public Hood(HardwareMap hardwareMap){
+        hoodServo = hardwareMap.get(ServoEx.class, "Hood Servo");
     }
 
-    /**
-     * Sets the hood servo's power to the value, can control its direction and speed of rotation.
-     *
-     * @param power The power to send to the hood servo.
-     */
-    public void turn(double power) {
-        hoodServo.setPower(power);
+    public void setPosition(double power){
+        double clampedPower = Math.max(Constants.HOOD_MIN_ROTATIONS, Math.min(Constants.HOOD_MAX_ROTATIONS, power));
+        hoodServo.set(clampedPower);
     }
 
-    public void setElevatorFeedforward(double velocity, double acceleration){
-        double power = elevatorFeedforward.calculate(velocity, acceleration);
-        hoodServo.setPower(power);
-    }
 
-    /**
-     * The Hood stops moving.
-     */
-    public void stop() {
-        hoodServo.setPower(0);
+    public void stop(){
+        hoodServo.set(0);
     }
 }
+

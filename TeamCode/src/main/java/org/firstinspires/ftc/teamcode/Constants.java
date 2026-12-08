@@ -14,10 +14,7 @@ public class Constants {
 
     //**************************************HOOD****************************************************
 
-    public static final double POWER_OVERCOME_FRICTION = 0.4;
-    public static final double POWER_FIGHT_GRAVITY = 0.3;
-    public static final double POWER_MAINTAIN_SPEED = 0.2;
-    public static final double POWER_FOR_ACCELERATION = 0.1;
-
+    public static final double HOOD_MIN_ROTATIONS = 0.1;
+    public static final double HOOD_MAX_ROTATIONS = 0.67;
 
 }
