@@ -7,14 +7,16 @@ import org.firstinspires.ftc.teamcode.subsystems.BallStopper;
 public class RotateBallStopper extends CommandBase {
 
     private final BallStopper ballStopper;
+    private final double power;
 
     /**
      * Creates an object of RotateBallStopper.
      *
      * @param ballStopper Ball stopper subsystem.
      */
-    public RotateBallStopper(BallStopper ballStopper){
+    public RotateBallStopper(BallStopper ballStopper, double power){
         this.ballStopper = ballStopper;
+        this.power = power;
 
         addRequirements(ballStopper);
     }
@@ -24,6 +26,6 @@ public class RotateBallStopper extends CommandBase {
      */
     @Override
     public void execute(){
-        ballStopper.transfer(0.25);
+        ballStopper.transfer(power);
     }
 }

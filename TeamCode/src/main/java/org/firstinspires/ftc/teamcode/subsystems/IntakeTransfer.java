@@ -19,15 +19,6 @@ public class IntakeTransfer extends SubsystemBase {
     }
 
     /**
-     * Sets the intakeTransfer motor power to the value, can control its direction and speed of rotation.
-     *
-     * @param power The power in which the intakeTransfer motor should run at.
-     */
-    public void intake(double power) {
-        intakeTransferMotor.set(power);
-    }
-
-    /**
      * Sets the intakeTransfer motor power to a specific value.
      *
      * @param power The power at which the intake transfer motor should run.

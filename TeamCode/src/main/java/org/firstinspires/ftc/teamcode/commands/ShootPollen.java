@@ -4,6 +4,7 @@ import com.seattlesolvers.solverslib.command.CommandBase;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 public class ShootPollen extends CommandBase {
     private final Shooter shooter;
+    private final double rotationsPerSecond;
 
     /**
      * Creates an object of ShootPollen.
@@ -11,9 +12,10 @@ public class ShootPollen extends CommandBase {
      * @param shooter Shooter subsystem.
      */
 
-    public ShootPollen(Shooter shooter) {
+    public ShootPollen(Shooter shooter, double rotationsPerSecond) {
 
         this.shooter = shooter;
+        this.rotationsPerSecond = rotationsPerSecond;
 
         addRequirements(shooter);
     }
@@ -23,7 +25,7 @@ public class ShootPollen extends CommandBase {
      */
     @Override
     public void execute() {
-        shooter.shoot(25);
+        shooter.shoot(rotationsPerSecond);
     }
 }
 
