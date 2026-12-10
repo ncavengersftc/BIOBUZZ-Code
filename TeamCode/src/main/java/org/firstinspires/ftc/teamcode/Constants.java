@@ -17,4 +17,10 @@ public class Constants {
     public static final double HOOD_MIN_ROTATIONS = 0.1;
     public static final double HOOD_MAX_ROTATIONS = 0.67;
 
+    //**************************************FLYWHEEL************************************************
+
+    public static final double FLYWHEEL_KF = 0.0001;
+
+    public static final double FLYWHEEL_KP = 0.01;
+
 }
