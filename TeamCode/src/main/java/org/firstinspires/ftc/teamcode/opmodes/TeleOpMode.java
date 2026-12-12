@@ -36,7 +36,7 @@ public class TeleOpMode extends CommandOpMode {
     private Turret turret;
     private FlowerCollector flowerCollector;
     private Hood hood;
-    private BallStopper ballStopper;
+    // private BallStopper ballStopper;
     private Vision vision;
     private Drive drive;
 
@@ -54,11 +54,11 @@ public class TeleOpMode extends CommandOpMode {
         drive = new Drive(hardwareMap);
         flowerCollector = new FlowerCollector(hardwareMap);
         hood = new Hood(hardwareMap);
-        ballStopper = new BallStopper(hardwareMap);
+        // ballStopper = new BallStopper(hardwareMap);
         vision = new Vision(hardwareMap);
 
         // Register subsystems
-        register(drive, intakeTransfer, shooter, turret, flowerCollector, hood, ballStopper, vision);
+        register(drive, intakeTransfer, shooter, turret, flowerCollector, hood, vision);
 
         intakeTransfer.setDefaultCommand(new StopIntakeTransfer(intakeTransfer));
         shooter.setDefaultCommand(new StopShooter(shooter));
@@ -66,25 +66,31 @@ public class TeleOpMode extends CommandOpMode {
         drive.setDefaultCommand(new DriveCommand(drive, driver));
         flowerCollector.setDefaultCommand(new StopFlowerCollector(flowerCollector));
         hood.setDefaultCommand(new StopHood(hood));
-        ballStopper.setDefaultCommand(new StopBallStopper(ballStopper));
+       // ballStopper.setDefaultCommand(new StopBallStopper(ballStopper));
 
         attachment.getGamepadButton(GamepadKeys.Button.A)
                 .toggleWhenPressed(new IntakeTransferPollen(intakeTransfer, 0.25));
 
         attachment.getGamepadButton(GamepadKeys.Button.B)
-                .toggleWhenPressed(new ShootPollen(shooter, 20));
+                .toggleWhenPressed(new ShootPollen(shooter, 40));
 
         attachment.getGamepadButton(GamepadKeys.Button.Y)
                 .toggleWhenPressed(new RotateTurret(turret, vision));
 
-        attachment.getGamepadButton(GamepadKeys.Button.X)
-                .toggleWhenPressed(new RotateBallStopper(ballStopper, 0.25));
+        //attachment.getGamepadButton(GamepadKeys.Button.X)
+               // .toggleWhenPressed(new RotateBallStopper(ballStopper, 0.25));
+
+        attachment.getGamepadButton(GamepadKeys.Button.DPAD_UP)
+                .toggleWhenPressed(new FlowerCollectPollen(flowerCollector, 0.25));
 
         attachment.getGamepadButton(GamepadKeys.Button.DPAD_DOWN)
-                .toggleWhenPressed(new FlowerCollectPollen(flowerCollector, 0.25));
+                        .toggleWhenPressed(new FlowerCollectPollen(flowerCollector, -0.25));
 
         attachment.getGamepadButton(GamepadKeys.Button.DPAD_LEFT)
                 .toggleWhenPressed(new RotateHood(hood, 0.4));
+
+        attachment.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT)
+                        .toggleWhenPressed(new RotateHood(hood, -0.4));
 
         // Gamepad 2 Bumpers manually override turret direction while held
         attachment.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER)
