@@ -29,16 +29,17 @@ public class DriveCommand extends CommandBase {
     }
 
     /**
-     * The Triggers turn (robot centric), and Left joystick strafes, while the right joystick moves forwards/backward.
+     * Triggers turn the robot (Right Trigger turns right, Left Trigger turns left).
+     * Left joystick strafes side to side.
+     * Right joystick moves forward and backward.
      */
-
     @Override
     public void execute() {
         double turn =
-                driverOp.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER)
-                        - driverOp.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER);
+                driverOp.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER)
+                        - driverOp.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER);
 
-        drive.drive(-driverOp.getLeftX(), driverOp.getRightY(), turn);
+        drive.drive(-driverOp.getLeftX(), turn, driverOp.getRightY());
     }
 
 }
