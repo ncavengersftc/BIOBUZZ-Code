@@ -15,7 +15,7 @@ public class IntakeTransfer extends SubsystemBase {
      */
     public IntakeTransfer(HardwareMap hardwareMap) {
         intakeTransferMotor = new MotorEx(hardwareMap, "Intake Motor", Motor.GoBILDA.RPM_1620);
-        intakeTransferMotor.setInverted(true);
+        intakeTransferMotor.setInverted(false);
     }
 
     /**
