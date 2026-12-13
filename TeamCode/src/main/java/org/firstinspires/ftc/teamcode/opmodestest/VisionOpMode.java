@@ -28,7 +28,7 @@ public class VisionOpMode extends CommandOpMode {
         telemetry.addData("Status", "Dashboard Initialized");
         telemetry.update();
 
-        vision = new Vision(hardwareMap);
+        vision = new Vision(hardwareMap, 0);
 
         register(vision);
     }

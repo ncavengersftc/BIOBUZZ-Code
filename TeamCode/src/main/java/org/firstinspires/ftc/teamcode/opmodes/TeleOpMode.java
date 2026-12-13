@@ -55,7 +55,7 @@ public class TeleOpMode extends CommandOpMode {
         flowerCollector = new FlowerCollector(hardwareMap);
         hood = new Hood(hardwareMap);
         // ballStopper = new BallStopper(hardwareMap);
-        vision = new Vision(hardwareMap);
+        vision = new Vision(hardwareMap, 0);
 
         // Register subsystems
         register(drive, intakeTransfer, shooter, turret, flowerCollector, hood, vision);

@@ -14,8 +14,8 @@ public class HoodTestOpMode extends CommandOpMode {
     public void initialize(){
     hoodServo = hardwareMap.get(Servo.class, "Hood Servo");
       hoodServo.setPosition(0);
-      shooter.shoot(20);
       register(shooter);
+      shooter.shoot(20);
 
     }
 

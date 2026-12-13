@@ -27,7 +27,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.subsystems.Vision;
 
-@TeleOp(name = "TeleOpMode", group = "Main")
+@TeleOp(name = "BlueTeleOpMode", group = "Main")
 public class BlueTeleOpMode extends CommandOpMode {
     private GamepadEx driver;
     private GamepadEx attachment;

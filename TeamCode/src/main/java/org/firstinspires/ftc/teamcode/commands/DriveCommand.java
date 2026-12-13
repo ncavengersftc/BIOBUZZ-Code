@@ -39,6 +39,7 @@ public class DriveCommand extends CommandBase {
                 driverOp.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER)
                         - driverOp.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER);
 
-        drive.drive(driverOp.getLeftX(), driverOp.getRightY(), turn);
+        //strafe, forward, turn
+        drive.drive(driverOp.getLeftY(), driverOp.getRightX(), turn);
     }
 }

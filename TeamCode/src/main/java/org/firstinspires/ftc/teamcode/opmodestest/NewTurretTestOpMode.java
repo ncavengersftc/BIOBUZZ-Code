@@ -14,7 +14,7 @@ public class NewTurretTestOpMode extends CommandOpMode {
     @Override
     public void initialize() {
         turret = new Turret(hardwareMap);
-        vision = new Vision(hardwareMap);
+        vision = new Vision(hardwareMap, 0);
         
         // Start centered at 0 degrees instead of shooting to max angle
         turret.setTargetAngle(0);
