@@ -69,7 +69,7 @@ public class BlueTeleOpMode extends CommandOpMode {
         // ballStopper.setDefaultCommand(new StopBallStopper(ballStopper));
 
         attachment.getGamepadButton(GamepadKeys.Button.A)
-                .toggleWhenPressed(new IntakeTransferPollen(intakeTransfer, 0.25));
+                .toggleWhenPressed(new IntakeTransferPollen(intakeTransfer, 1));
 
         attachment.getGamepadButton(GamepadKeys.Button.B)
                 .toggleWhenPressed(new ShootPollen(shooter, 40));
