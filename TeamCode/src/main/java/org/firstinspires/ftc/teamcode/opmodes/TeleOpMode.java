@@ -69,7 +69,7 @@ public class TeleOpMode extends CommandOpMode {
        // ballStopper.setDefaultCommand(new StopBallStopper(ballStopper));
 
         attachment.getGamepadButton(GamepadKeys.Button.A)
-                .toggleWhenPressed(new IntakeTransferPollen(intakeTransfer, 0.75));
+                .whileHeld(new IntakeTransferPollen(intakeTransfer, 0.75));
 
         attachment.getGamepadButton(GamepadKeys.Button.B)
                 .toggleWhenPressed(new ShootPollen(shooter, 54.5));
@@ -78,7 +78,7 @@ public class TeleOpMode extends CommandOpMode {
                 .toggleWhenPressed(new RotateTurret(turret, vision));
 
         attachment.getGamepadButton(GamepadKeys.Button.X)
-                .toggleWhenPressed(new IntakeTransferPollen(intakeTransfer,-0.75));
+                .whileHeld(new IntakeTransferPollen(intakeTransfer,-0.75));
 
         attachment.getGamepadButton(GamepadKeys.Button.DPAD_UP)
                 .toggleWhenPressed(new FlowerCollectPollen(flowerCollector, 0.25));
@@ -89,8 +89,8 @@ public class TeleOpMode extends CommandOpMode {
         attachment.getGamepadButton(GamepadKeys.Button.DPAD_LEFT)
                 .toggleWhenPressed(new RotateHood(hood, 0.1));
 
-        attachment.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT)
-                        .toggleWhenPressed(new RotateHood(hood, -0.4));
+        //attachment.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT)
+                        //.toggleWhenPressed(new RotateHood(hood, -0.4));
 
         // Gamepad 2 Bumpers manually override turret direction while held
         attachment.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER)
@@ -98,6 +98,9 @@ public class TeleOpMode extends CommandOpMode {
 
         attachment.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER)
                 .whileHeld(new ManualRotateTurret(turret, 2.0));
+
+        attachment.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT)
+                .toggleWhenPressed(new FlowerCollectPollen(flowerCollector, 0));
 
 
     }

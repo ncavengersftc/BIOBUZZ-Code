@@ -89,8 +89,8 @@ public class BlueTeleOpMode extends CommandOpMode {
         attachment.getGamepadButton(GamepadKeys.Button.DPAD_LEFT)
                 .toggleWhenPressed(new RotateHood(hood, 0.4));
 
-        attachment.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT)
-                .toggleWhenPressed(new RotateHood(hood, -0.4));
+       // attachment.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT)
+              //  .toggleWhenPressed(new RotateHood(hood, -0.4));
 
         // Gamepad 2 Bumpers manually override turret direction while held
         attachment.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER)
@@ -98,6 +98,12 @@ public class BlueTeleOpMode extends CommandOpMode {
 
         attachment.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER)
                 .whileHeld(new ManualRotateTurret(turret, 2.0));
+
+        attachment.getGamepadButton(GamepadKeys.Button.X)
+                .whileHeld(new IntakeTransferPollen(intakeTransfer,-0.75));
+
+        attachment.getGamepadButton(GamepadKeys.Button.DPAD_RIGHT)
+                .toggleWhenPressed(new FlowerCollectPollen(flowerCollector, 0));
 
 
     }
