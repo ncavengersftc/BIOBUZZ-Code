@@ -14,8 +14,8 @@ public class IntakeTransfer extends SubsystemBase {
      * @param hardwareMap Connects java code to the robots physical hardware.
      */
     public IntakeTransfer(HardwareMap hardwareMap) {
-        intakeTransferMotor = new MotorEx(hardwareMap, "Intake Motor", Motor.GoBILDA.RPM_312);
-        intakeTransferMotor.setInverted(true);
+        intakeTransferMotor = new MotorEx(hardwareMap, "Intake Motor", Motor.GoBILDA.RPM_1620);
+        intakeTransferMotor.setInverted(false);
     }
 
     /**

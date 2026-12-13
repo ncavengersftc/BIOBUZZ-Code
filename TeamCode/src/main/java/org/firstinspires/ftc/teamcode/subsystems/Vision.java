@@ -17,9 +17,10 @@ public class Vision extends SubsystemBase {
      *
      * @param hardwareMap Connects java code to the robots physical hardware.
      */
-    public Vision(HardwareMap hardwareMap) {
+    public Vision(HardwareMap hardwareMap, int Pipeline) {
         limelight = hardwareMap.get(Limelight3A.class, "Limelight");
-        limelight.pipelineSwitch(0);
+
+        limelight.pipelineSwitch(Pipeline);
         limelight.start();
 
     }

@@ -26,7 +26,8 @@ public class Drive extends SubsystemBase {
         backLeft = new MotorEx(hardwareMap, "Back Left Motor", Motor.GoBILDA.RPM_312);
         backRight = new MotorEx(hardwareMap, "Back Right Motor", Motor.GoBILDA.RPM_312);
 
-        drive = new MecanumDrive(frontLeft, frontRight, backLeft, backRight);
+
+        drive = new MecanumDrive(false, frontLeft, frontRight, backLeft, backRight);
     }
 
     /**
@@ -42,4 +43,5 @@ public class Drive extends SubsystemBase {
 
 
 }
+
 
