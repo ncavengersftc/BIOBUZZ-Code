@@ -23,6 +23,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Drive;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerCollector;
 import org.firstinspires.ftc.teamcode.subsystems.Hood;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeTransfer;
+import org.firstinspires.ftc.teamcode.subsystems.Odometry;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.subsystems.Vision;
@@ -39,6 +40,9 @@ public class TeleOpMode extends CommandOpMode {
     // private BallStopper ballStopper;
     private Vision vision;
     private Drive drive;
+    private Odometry odometry;
+
+
 
     /**
      * Both gamepads, intake, default commands are being initialized and subsystems are being assigned to a button on the gamepad.
@@ -55,7 +59,8 @@ public class TeleOpMode extends CommandOpMode {
         flowerCollector = new FlowerCollector(hardwareMap);
         hood = new Hood(hardwareMap);
         // ballStopper = new BallStopper(hardwareMap);
-        vision = new Vision(hardwareMap, 0);
+        vision = new Vision(hardwareMap, 0, odometry, turret);
+        odometry = new Odometry(hardwareMap, 0.2, -0.2);
 
         // Register subsystems
         register(drive, intakeTransfer, shooter, turret, flowerCollector, hood, vision);

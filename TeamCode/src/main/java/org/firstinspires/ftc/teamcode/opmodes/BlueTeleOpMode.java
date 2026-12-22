@@ -23,6 +23,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Drive;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerCollector;
 import org.firstinspires.ftc.teamcode.subsystems.Hood;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeTransfer;
+import org.firstinspires.ftc.teamcode.subsystems.Odometry;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.subsystems.Vision;
@@ -38,6 +39,7 @@ public class BlueTeleOpMode extends CommandOpMode {
     private Hood hood;
     // private BallStopper ballStopper;
     private Vision vision;
+    private Odometry odometry;
     private Drive drive;
 
     /**
@@ -55,7 +57,8 @@ public class BlueTeleOpMode extends CommandOpMode {
         flowerCollector = new FlowerCollector(hardwareMap);
         hood = new Hood(hardwareMap);
         // ballStopper = new BallStopper(hardwareMap);
-        vision = new Vision(hardwareMap, 1);
+        vision = new Vision(hardwareMap, 1, odometry, turret);
+        odometry = new Odometry(hardwareMap, 0.2, -0.2);
 
         // Register subsystems
         register(drive, intakeTransfer, shooter, turret, flowerCollector, hood, vision);

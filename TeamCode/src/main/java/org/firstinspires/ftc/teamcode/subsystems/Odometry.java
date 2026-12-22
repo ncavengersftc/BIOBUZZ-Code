@@ -4,6 +4,7 @@ import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 
@@ -51,6 +52,11 @@ public class Odometry extends SubsystemBase {
     /**
      * The pinpoint updates every periodic time frame.
      */
+
+    public double getHeading(){
+        return pinpoint.getPosition().getHeading(AngleUnit.DEGREES);
+    }
+
     @Override
     public void periodic() {
         // Must be called once per loop to fetch fresh sensor-fused pose data

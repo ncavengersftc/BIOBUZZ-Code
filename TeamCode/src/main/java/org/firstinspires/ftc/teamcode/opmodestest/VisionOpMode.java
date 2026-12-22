@@ -6,12 +6,16 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
 
+import org.firstinspires.ftc.teamcode.subsystems.Odometry;
+import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.subsystems.Vision;
 
 @TeleOp(name = "VisionOpMode", group = "Test")
 public class VisionOpMode extends CommandOpMode {
 
     private Vision vision;
+    private Turret turret;
+    private Odometry odometry;
 
     /**
      * The IMU, dashboard, telemetry, and vision is being initialized and Telemetry send a message to the robot saying that its initialized.
@@ -28,7 +32,7 @@ public class VisionOpMode extends CommandOpMode {
         telemetry.addData("Status", "Dashboard Initialized");
         telemetry.update();
 
-        vision = new Vision(hardwareMap, 0);
+        vision = new Vision(hardwareMap, 0, odometry, turret);
 
         register(vision);
     }

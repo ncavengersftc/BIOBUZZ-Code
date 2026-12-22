@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+
 public class Constants {
 
     //********************************************TURRET********************************************
@@ -10,6 +11,8 @@ public class Constants {
     public static final double TURRET_VISION_TOLERANCE_DEG = 1.0;
     public static final double TURRET_MAX_POWER = 1.0;
     public static final double TURRET_DEGREES_PER_TICK = (360.0 / 1425.1) * (64.0 / 176.0);
+    public static final double TURRET_FORWARD_OFFSET = 0;
+    public static final double TURRET_SIDEWAYS_OFFSET = 0;
     public static final double TURRET_VISION_STEPS = 0.2;
 
     //**************************************HOOD****************************************************
@@ -21,6 +24,15 @@ public class Constants {
     public static final double FLYWHEEL_KI = 0;
     public static final double FLYWHEEL_KD = 0;
     public static final double SHOOTER_TICKS_PER_SEC = 2800;
+
+    //************************************VISION****************************************************
+
+    public static final double CAMERA_FORWARD_OFFSET = 0;
+    public static final double CAMERA_SIDEWAYS_OFFSET = 0;
+    public static final double CAMERA_HEIGHT = 0;
+    public static final double CAMERA_YAW = 0;
+
+    //units for vision: inches,inches,inches,degrees
 
 
 
