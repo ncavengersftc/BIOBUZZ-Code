@@ -38,9 +38,10 @@ public class RedTeleOpMode extends CommandOpMode {
     private FlowerCollector flowerCollector;
     private Hood hood;
     // private BallStopper ballStopper;
+    private Odometry odometry;
     private Vision vision;
     private Drive drive;
-    private Odometry odometry;
+
 
     /**
      * Both gamepads, intake, default commands are being initialized and subsystems are being assigned to a button on the gamepad.
@@ -57,11 +58,11 @@ public class RedTeleOpMode extends CommandOpMode {
         flowerCollector = new FlowerCollector(hardwareMap);
         hood = new Hood(hardwareMap);
         // ballStopper = new BallStopper(hardwareMap);
-        vision = new Vision(hardwareMap, 0, odometry, turret);
         odometry = new Odometry (hardwareMap, 0.2, -0.2);
+        vision = new Vision(hardwareMap, 0, odometry, turret);
 
         // Register subsystems
-        register(drive, intakeTransfer, shooter, turret, flowerCollector, hood, vision);
+        register(drive, intakeTransfer, shooter, turret, flowerCollector, hood, odometry, vision);
 
         intakeTransfer.setDefaultCommand(new StopIntakeTransfer(intakeTransfer));
         shooter.setDefaultCommand(new StopShooter(shooter));

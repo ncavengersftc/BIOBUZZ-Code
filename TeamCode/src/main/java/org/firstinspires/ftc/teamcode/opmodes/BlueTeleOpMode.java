@@ -38,8 +38,8 @@ public class BlueTeleOpMode extends CommandOpMode {
     private FlowerCollector flowerCollector;
     private Hood hood;
     // private BallStopper ballStopper;
-    private Vision vision;
     private Odometry odometry;
+    private Vision vision;
     private Drive drive;
 
     /**
@@ -57,11 +57,11 @@ public class BlueTeleOpMode extends CommandOpMode {
         flowerCollector = new FlowerCollector(hardwareMap);
         hood = new Hood(hardwareMap);
         // ballStopper = new BallStopper(hardwareMap);
-        vision = new Vision(hardwareMap, 1, odometry, turret);
         odometry = new Odometry(hardwareMap, 0.2, -0.2);
+        vision = new Vision(hardwareMap, 1, odometry, turret);
 
         // Register subsystems
-        register(drive, intakeTransfer, shooter, turret, flowerCollector, hood, vision);
+        register(drive, intakeTransfer, shooter, turret, flowerCollector, hood, odometry, vision);
 
         intakeTransfer.setDefaultCommand(new StopIntakeTransfer(intakeTransfer));
         shooter.setDefaultCommand(new StopShooter(shooter));
