@@ -40,4 +40,6 @@ public class Constants {
     public static final double MAX_POSITION_ERROR = 24.0; //inches
     public static final double MAX_HEADING_ERROR = 45.0; //degrees
 
+    public static final double MAX_STALENESS = 100; //ms
+
 }

@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
-import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
@@ -16,7 +15,7 @@ public class PoseFusion extends SubsystemBase {
     //the timestamp that the limelight had that the class processed
     private double lastVisionTimestamp = -1;
 
-    public PoseFusion(HardwareMap hardwareMap, Odometry odometry, Vision vision){
+    public PoseFusion(Odometry odometry, Vision vision){
         this.odometry = odometry;
         this.vision = vision;
 
@@ -47,7 +46,7 @@ public class PoseFusion extends SubsystemBase {
             difference -= 360;
         }
 
-        while (difference < 180){
+        while (difference < -180){
             difference += 360;
         }
 
@@ -62,7 +61,20 @@ public class PoseFusion extends SubsystemBase {
             return;
         }
 
+        double staleness = vision.checkingValid();
+        if (staleness < 0 || !Double.isFinite(staleness)){
+            return;
+        }
+
+        if (staleness > Constants.MAX_STALENESS){
+            return;
+        }
+
         double timestamp = vision.getResultTimestamp();
+
+        if (timestamp < 0 || !Double.isFinite(timestamp)) {
+            return;
+        }
 
         if (timestamp == lastVisionTimestamp) {
             return;
@@ -94,6 +106,7 @@ public class PoseFusion extends SubsystemBase {
                 Math.abs(headingError) > Constants.MAX_HEADING_ERROR) {
             return;
         }
+
 
         //position correction
         double fusedX = odomX + Constants.VISION_RELIANCE * errorX;

@@ -5,7 +5,6 @@ import com.seattlesolvers.solverslib.command.CommandOpMode;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
-import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.commands.DriveCommand;
 import org.firstinspires.ftc.teamcode.commands.FlowerCollectPollen;
 import org.firstinspires.ftc.teamcode.commands.IntakeTransferPollen;
@@ -62,7 +61,7 @@ public class BlueTeleOpMode extends CommandOpMode {
         odometry = new Odometry(hardwareMap, 0.2, -0.2);
         turret = new Turret(hardwareMap);
         vision = new Vision(hardwareMap, 1, odometry, turret);
-        poseFusion = new PoseFusion(hardwareMap, odometry, vision);
+        poseFusion = new PoseFusion(odometry, vision);
 
         // Register subsystems
         register(drive, intakeTransfer, shooter, turret, flowerCollector, hood, vision, odometry, poseFusion);

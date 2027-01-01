@@ -62,7 +62,7 @@ public class RedTeleOpMode extends CommandOpMode {
         odometry = new Odometry (hardwareMap, 0.2, -0.2);
         turret = new Turret(hardwareMap);
         vision = new Vision(hardwareMap, 0, odometry, turret);
-        poseFusion = new PoseFusion(hardwareMap, odometry, vision);
+        poseFusion = new PoseFusion(odometry, vision);
 
         // Register subsystems
         register(drive, intakeTransfer, shooter, turret, flowerCollector, hood, vision, odometry, poseFusion);

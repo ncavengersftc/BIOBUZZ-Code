@@ -139,7 +139,6 @@ public class Vision extends SubsystemBase {
         return new Pose2D(DistanceUnit.INCH, robotFieldX, robotFieldY, AngleUnit.DEGREES, robotHeading);
 
     }
-
     public double getResultTimestamp() {
 
         if (result == null || !result.isValid()) {
@@ -147,6 +146,27 @@ public class Vision extends SubsystemBase {
         }
 
         return result.getTimestamp();
+    }
+
+    public double checkingValid(){
+      if (result == null){
+          return Double.NaN;
+      }
+
+      if (!result.isValid()){
+          return Double.NaN;
+      }
+
+      if (getResultTimestamp() < 0 || !Double.isFinite(getResultTimestamp())){
+          return Double.NaN;
+      }
+
+      if(result.getStaleness() < 0 || !Double.isFinite(result.getStaleness())){
+          return Double.NaN;
+      }
+
+      return result.getStaleness();
+
     }
 
 
