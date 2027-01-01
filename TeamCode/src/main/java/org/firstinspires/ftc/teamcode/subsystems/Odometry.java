@@ -57,6 +57,18 @@ public class Odometry extends SubsystemBase {
         return pinpoint.getPosition().getHeading(AngleUnit.DEGREES);
     }
 
+    public void setPosition(Pose2D position){
+        pinpoint.setPosition(position);
+    }
+
+    public double getX(){
+        return pinpoint.getPosition().getX(DistanceUnit.INCH);
+    }
+
+    public double getY(){
+        return pinpoint.getPosition().getY(DistanceUnit.INCH);
+    }
+
     @Override
     public void periodic() {
         // Must be called once per loop to fetch fresh sensor-fused pose data

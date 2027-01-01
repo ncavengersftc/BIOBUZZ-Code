@@ -128,27 +128,27 @@ public class Vision extends SubsystemBase {
         if (cameraPose == null || getTagCount() == 0) {
             return null;
         }
-        //the camera field coordinates are being converted from meters to inches
-        double camFieldX = cameraPose.getPosition().x * 39.37;
-        double camFieldY = cameraPose.getPosition().y * 39.37;
 
-        //getting the camera offset on the field (robot centric) in inches
-        double [] offset = getCameraPosition();
-        double forwardOffset = offset[0];
-        double leftOffset = offset [1];
+        //the camera field coordinates are being converted from meters to inches
+        double robotFieldX = cameraPose.getPosition().x * 39.37;
+        double robotFieldY = cameraPose.getPosition().y * 39.37;
 
         //rotating the offset into field coordinates using the robot's heading
-        double headingDeg = odometry.getHeading();
-        double headingRad = Math.toRadians(headingDeg);
+        double robotHeading = cameraPose.getOrientation().getYaw(AngleUnit.DEGREES);
 
-        double fieldOffsetX = forwardOffset * Math.cos(headingRad) - leftOffset * Math.sin(headingRad);
-        double fieldOffsetY = forwardOffset * Math.sin(headingRad) + leftOffset * Math.sin(headingRad);
+        return new Pose2D(DistanceUnit.INCH, robotFieldX, robotFieldY, AngleUnit.DEGREES, robotHeading);
 
-        double robotFieldX = camFieldX - fieldOffsetX;
-        double robotFieldY = camFieldY - fieldOffsetY;
-
-        return new Pose2D(DistanceUnit.INCH, robotFieldX, robotFieldY, AngleUnit.DEGREES, headingDeg);
     }
+
+    public double getResultTimestamp() {
+
+        if (result == null || !result.isValid()) {
+            return -1;
+        }
+
+        return result.getTimestamp();
+    }
+
 
 
 

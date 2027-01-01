@@ -24,6 +24,7 @@ import org.firstinspires.ftc.teamcode.subsystems.FlowerCollector;
 import org.firstinspires.ftc.teamcode.subsystems.Hood;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeTransfer;
 import org.firstinspires.ftc.teamcode.subsystems.Odometry;
+import org.firstinspires.ftc.teamcode.subsystems.PoseFusion;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.subsystems.Vision;
@@ -34,12 +35,13 @@ public class RedTeleOpMode extends CommandOpMode {
     private GamepadEx attachment;
     private IntakeTransfer intakeTransfer;
     private Shooter shooter;
-    private Turret turret;
     private FlowerCollector flowerCollector;
     private Hood hood;
     // private BallStopper ballStopper;
     private Odometry odometry;
+    private Turret turret;
     private Vision vision;
+    private PoseFusion poseFusion;
     private Drive drive;
 
 
@@ -53,16 +55,17 @@ public class RedTeleOpMode extends CommandOpMode {
 
         intakeTransfer = new IntakeTransfer(hardwareMap);
         shooter = new Shooter(hardwareMap);
-        turret = new Turret(hardwareMap);
         drive = new Drive(hardwareMap);
         flowerCollector = new FlowerCollector(hardwareMap);
         hood = new Hood(hardwareMap);
         // ballStopper = new BallStopper(hardwareMap);
         odometry = new Odometry (hardwareMap, 0.2, -0.2);
+        turret = new Turret(hardwareMap);
         vision = new Vision(hardwareMap, 0, odometry, turret);
+        poseFusion = new PoseFusion(hardwareMap, odometry, vision);
 
         // Register subsystems
-        register(drive, intakeTransfer, shooter, turret, flowerCollector, hood, odometry, vision);
+        register(drive, intakeTransfer, shooter, turret, flowerCollector, hood, vision, odometry, poseFusion);
 
         intakeTransfer.setDefaultCommand(new StopIntakeTransfer(intakeTransfer));
         shooter.setDefaultCommand(new StopShooter(shooter));
